@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+*{
+    border:none;
+    margin: none;
+    padding: none;
+    color: #00FC0A;
+}
+
+.main{
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(images/feaf3454-3383-4087-8cb4-f7e70081871e.jpeg);
+    background-size: cover;
+    background-position: center;
+}
+
+.loginbox{
+    z-index: 1;
+    width: 25vw;
+    height: 50vh;
+    background-color: #FFFFFF;
+    border: 5px solid #FF0000;
+    border-radius: 5%;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar{
+    width: 100%;
+    height: 15%;
+    background-color: #FF0000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bolder;
+    font-size: xx-large;
+    font-family: "Roboto", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.textlogin{
+    color: #FFFFFF;
+}
+
+.formbox{
+    width: 100%;
+    height: 85%;
+    display: flex;
+    justify-content: left;
+    margin-top: 20px;
+    margin-left: 15px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: x-large;
+}
+
+input{
+    display: block;
+    border: 2px solid #FF0000;
+    padding: 10px;
+    border-radius: 5%;
+    width: 150%;
+    border-radius: 5px;
+}
+
+.forogtpassword{
+    margin-top: 20px;
+    font-size: medium;
+    text-decoration: underline;
+}
+
+.loginbutton{
+    display: block;
+    margin-top: 25%;
+    margin-left: 50%;
+    padding: 10px 50px;
+    background-color: #FF0000;
+    color: #FFFFFF;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: x-large;
+    border-radius: 10px;
+}
+
+.ortext{
+    display: block;
+    margin-top: 15px;
+    padding-left: 85%;
+    color: #FF0000;
+}
+
+.createone{
+    width: 100%;
+    display: block;
+    margin-top: 10%;
+    margin-left: 50%;
+    padding: 10px;
+    background-color: #FFFFFF;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: x-large;
+    border-radius: 10px;
+    border: 5px solid #FF0000;
+}
+
+.createonetext{
+    background-color: #FFFFFF;
+}

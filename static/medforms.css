@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+*{
+    color: #00FC0A;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: large;
+}
+.mainblock{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(images/feaf3454-3383-4087-8cb4-f7e70081871e.jpeg);
+    background-size: cover;
+    background-position: center;
+}
+
+.formblock{
+    background-color: white;
+    border: 5px red solid;
+    border-radius: 2%;
+    padding: 5%;
+    padding-top: 1%;
+    padding-left: 1%;
+}
+label{
+    display: block;
+}
+.medinput{
+    display: block;
+    margin-bottom: 5%;
+    border: 3px solid red;
+    border-radius: 5%;
+    padding: 2%;
+}
+button{
+    margin-left: 40%;
+    margin-top: 15%;
+    padding: 5%;
+    padding-left: 10%;
+    padding-right: 10%;
+    background-color: red;
+    color: white;
+    border:none;
+}
+.topbar{
+    display: flex;
+    justify-content: center;
+    font-size: xx-large;
+    font-family: "Roboto", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    color:red;
+}

@@ -1,0 +1,11 @@
+.mainblock{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.subblock{
+    padding: 2%;
+    border: 2px solid red;
+}
