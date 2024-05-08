@@ -4,14 +4,14 @@ import json
 
 local_server=True
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://root:@localhost/pillinfo'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql://root:@localhost/med'
 db = SQLAlchemy(app)
-class Med(db.Model):
+class Pillinfo(db.Model):
     Medname = db.Column(db.String(50), primary_key=True)
-    meddosage= db.Column(db.Float, unique=False, nullable=False)
+    meddosage= db.Column(db.String(50), unique=False, nullable=False)
     medcontent = db.Column(db.Integer, unique=False, nullable=False)
     medunits= db.Column(db.Integer, unique=False, nullable=False)
-    meddate= db.Column(db.Date, unique=False, nullable=False)
+    medexp= db.Column(db.Date, unique=False, nullable=False)
 
 @app.route('/',methods=['GET','POST'])
 def login():
@@ -31,8 +31,8 @@ def medform():
         meddosage = request.form["MedicineDosage"]
         medcontent = request.form["MedicineContent"]
         medunits = request.form["MedicineUnit"]
-        meddate = request.form["MedicineExpDate"]
-        entry=Med(Medname=Medname,meddosage=meddosage,medcontent=medcontent,medunits=medunits,meddate=meddate)
+        medexp = request.form["MedicineExpDate"]
+        entry=Pillinfo(Medname=Medname,meddosage=meddosage,medcontent=medcontent,medunits=medunits,medexp=medexp)
         db.session.add(entry)
         db.session.commit()
         return redirect('/inventory')
@@ -40,18 +40,18 @@ def medform():
         return render_template('medform.html')
 @app.route('/inventory')
 def inventory():
-    all_data = Med.query.all()
+    all_data = Pillinfo.query.all()
     return render_template('inventory.html',Meddata=all_data)
 @app.route('/update/<string:Medname>', methods=['GET', 'POST'])
 def update(Medname):
-    med_data = Med.query.filter_by(Medname=Medname).first()
+    med_data = Pillinfo.query.filter_by(Medname=Medname).first()
 
     if request.method == 'POST':
         med_data.Medname = request.form['MedicineName']
         med_data.meddosage = request.form['MedicineDosage']
         med_data.medcontent = request.form['MedicineContent']
         med_data.medunits = request.form['MedicineUnit']
-        med_data.meddate = request.form['MedicineExpDate']
+        med_data.medexp = request.form['MedicineExpDate']
 
         db.session.commit()
         return redirect('/inventory')
@@ -59,7 +59,7 @@ def update(Medname):
         return render_template('update.html', med_data=med_data)
 @app.route('/delete/<string:Medname>',methods=['GET','POST'])
 def delete(Medname):
-    del_data = Med.query.get(Medname)
+    del_data = Pillinfo.query.get(Medname)
     db.session.delete(del_data)
     db.session.commit()
     return redirect('/inventory')
