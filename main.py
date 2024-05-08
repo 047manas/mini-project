@@ -42,6 +42,27 @@ def medform():
 def inventory():
     all_data = Med.query.all()
     return render_template('inventory.html',Meddata=all_data)
+@app.route('/update/<string:Medname>', methods=['GET', 'POST'])
+def update(Medname):
+    med_data = Med.query.filter_by(Medname=Medname).first()
+
+    if request.method == 'POST':
+        med_data.Medname = request.form['MedicineName']
+        med_data.meddosage = request.form['MedicineDosage']
+        med_data.medcontent = request.form['MedicineContent']
+        med_data.medunits = request.form['MedicineUnit']
+        med_data.meddate = request.form['MedicineExpDate']
+
+        db.session.commit()
+        return redirect('/inventory')
+    else:
+        return render_template('update.html', med_data=med_data)
+@app.route('/delete/<string:Medname>',methods=['GET','POST'])
+def delete(Medname):
+    del_data = Med.query.get(Medname)
+    db.session.delete(del_data)
+    db.session.commit()
+    return redirect('/inventory')
 @app.route('/logout')
 def logout():
     pass

@@ -27,6 +27,8 @@
                         <th>{{ i.medcontent }}</th>
                         <th>{{ i.medunits }}</th>
                         <th>{{ i.meddate }}</th>
+                        <th><div><a href="{{ url_for('update', Medname=i.Medname) }}"><i class="fa-solid fa-pen-to-square"></i></a></th></div>
+                        <th><div><a href="{{ url_for('delete',Medname=i.Medname)}}"><i class="fa-solid fa-trash-can"></i></a></div></th>
                     </tr>
                 {% endfor %}
             </table>

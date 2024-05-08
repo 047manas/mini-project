@@ -31,3 +31,9 @@ a {
 i{
     color: #00FC0A;
 }
+
+.fa-pen-to-square {
+    color: #00FC0A;
+    font-size: 1.5em;
+    margin-left: 5px;
+}
