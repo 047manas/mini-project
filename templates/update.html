@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/medforms.css">
+    <title>Update</title>
+</head>
+<body>
+    <div class="mainblock">
+        <div class="formblock">
+            <form action="/update/{{ med_data.Medname }}" method="post">
+                <label for="medname">Medicine Name</label>
+                <input type="text" id="medname" name="MedicineName" class="medinput" value="{{ med_data.Medname }}"
+                    readonly>
+                <label for="meddos">Medicine Dosage</label>
+                <input type="number" step="0.1" id="meddos" name="MedicineDosage" class="medinput"
+                    value="{{ med_data.meddosage }}">
+                <label for="medcont">Medicine Content</label>
+                <input type="text" id="medcont" name="MedicineContent" class="medinput"
+                    value="{{ med_data.medcontent }}">
+                <label for="medunit">Medicine Unit</label>
+                <input type="text" id="medunit" name="MedicineUnit" class="medinput" value="{{ med_data.medunits }}">
+                <label for="medexp">Medicine Expiry date</label>
+                <input type="date" id="medexp" name="MedicineExpDate" class="medinput" value="{{ med_data.meddate }}">
+                <button type="submit">Update</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
+
+</html>
