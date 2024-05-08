@@ -20,6 +20,8 @@
                     <th>Medicine content</th>
                     <th>Medicine units</th>
                     <th>Medicine Exp.Date</th>
+                    <th> </th>
+                    <th> </th>
                 </tr>
                 {% for i in Meddata %}
                 <tr class="{% if i.medunits <= 10 %} table-danger {% elif i.medunits > 10 and i.medunits < 100 %} table-warning {% else %} table-success {% endif %}">
