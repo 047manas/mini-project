@@ -10,17 +10,20 @@
     <div class="mainblock">
         <div class="formblock">
             <div class="topbar">Medicine Form</div>
+            {% if error %}
+            <h3 class="error-message">{{ error }}<h3>
+            {% endif %}
             <form action="/medform" method="post">
                 <label for="medname" >Medicine Name</label>
-                <input type="text" id="medname" name="MedicineName" class="medinput">
+                <input type="text" id="medname" name="medicineName" class="medinput" required>
                 <label for="meddos">Medicine Dosage</label>
-                <input type="text" step="0.1" id="meddos" name="MedicineDosage" class="medinput">
+                <input type="text" step="0.1" id="meddos" name="medicineDosage" class="medinput" required>
                 <label for="medcont">Medicine content</label>
-                <input type="number" id="medcont" name="MedicineContent" class="medinput">
+                <input type="number" id="medcont" name="medicineContent" class="medinput" required>
                 <label for="medunit">Medicine Unit</label>
-                <input type="number" id="medcont" name="MedicineUnit" class="medinput">
+                <input type="number" id="medcont" name="medicineUnit" class="medinput" required>
                 <label for="medexp">Medicine Expiry date</label>
-                <input type="date" id="medexp" name="MedicineExpDate" class="medinput">
+                <input type="date" id="medexp" name="medicineExpDate" class="medinput" required>
                 <button type="submit">Submit</button>
             </form>
         </div>

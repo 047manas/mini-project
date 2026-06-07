@@ -54,3 +54,8 @@ button{
     font-style: normal;
     color:red;
 }
+.error-message {
+    text-align: center;
+    color: red;
+    margin-bottom: 15px;
+}

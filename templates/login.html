@@ -12,12 +12,15 @@
             <div class="topbar">
                 <span class="textlogin">LOGIN</span>
             </div>
+            {% if error %}
+            <h3 class="error-message">{{ error }}<h3>
+            {% endif %}
         <div class="formbox">
             <form action="/" method="post">
                 <label for="username" >User Name</label>
-                <input type="text" id="username" placeholder="User Name" name="username">
+                <input type="text" id="username" placeholder="User Name" name="username" required>
                 <label for="password">Password</label>
-                <input type="password" id="password" placeholder="Password" name="password">
+                <input type="password" id="password" placeholder="Password" name="password" required>
                 <button class="loginbutton" type="submit">Login</button>
             </form>
         </div>

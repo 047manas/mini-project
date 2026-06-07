@@ -54,3 +54,18 @@ i{
     text-decoration: none;
     color: red;
 }
+
+.searchbutton{
+    margin: 5px;
+    border: 2px solid red;
+    border-radius: 5px;
+    padding: 5px;
+}
+.searchbutton::placeholder{
+    color: #00FC0A;
+}
+.searchicon{
+    border: none;
+    width: 10px;
+    height: 10px;
+}

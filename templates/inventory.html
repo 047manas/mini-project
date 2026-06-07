@@ -14,6 +14,11 @@
     <div class="logoutbutton"><a href="{{ url_for('login') }}">Logout</a></div>
         <div class="subblock">
             <h3 align="center" style="color: red;">Inventory</h3>
+             <form action="{{ url_for('medSearch') }}" method="GET">
+                    <a href="{{ url_for('inventory') }}" class="btn btn-secondary mt-2"><i class="fa-solid fa-house"></i></a>
+                    <input type="text" name="search" placeholder="Medicine Name" class="searchbutton">
+                    <button type="submit" class="searchicon"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
         <table  class="table">
                 <tr class="table-dark">
                     <th>Medicine Name</th>
@@ -24,15 +29,15 @@
                     <th> </th>
                     <th> </th>
                 </tr>
-                {% for i in Meddata %}
-                <tr class="{% if i.medunits <= 10 %} table-danger {% elif i.medunits > 10 and i.medunits < 100 %} table-warning {% else %} table-success {% endif %}">
-                        <th>{{ i.Medname }}</th>
+                {% for i in meddata %}
+                <tr class="{% if i.medunits <= 10 %} table-danger {% elif i.medunits > 10 and i.medunits < 100 %} table-warning {% else %} table-info {% endif %}">
+                        <th>{{ i.medname }}</th>
                         <th>{{ i.meddosage }}</th>
                         <th>{{ i.medcontent }}</th>
                         <th>{{ i.medunits }}</th>
                         <th>{{ i.medexp }}</th>
-                        <th><div><a href="{{ url_for('update', Medname=i.Medname) }}"><i class="fa-solid fa-pen-to-square"></i></a></th></div>
-                        <th><div><a href="{{ url_for('delete',Medname=i.Medname)}}"><i class="fa-solid fa-trash-can"></i></a></div></th>
+                    <th><div><a href="{{ url_for('update', medname=i.medname) }}"><i class="fa-solid fa-pen-to-square"></i></a></div></th>
+                        <th><div><a href="{{ url_for('delete',medname=i.medname)}}"><i class="fa-solid fa-trash-can"></i></a></div></th>
                     </tr>
                 {% endfor %}
             </table>
